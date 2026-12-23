@@ -4,7 +4,7 @@
 
 This Cisco Packet Tracer lab connects an Administration access switch to a multilayer core. The core routes five local networks. The evidence covers the Administration uplink and selected management destinations. Other access switches and WAN routing are pending.
 
-[Release notes and readiness review](documentation/v0.1.md) · [Topology diagram](diagrams/topology.md)
+[v0.1 release](https://github.com/coreybeingcorey-oss/enterprise-network-infrastructure-lab/releases/tag/v0.1) · [Release notes and readiness review](documentation/v0.1.md) · [Topology diagram](diagrams/topology.md)
 
 ## Lab environment and topology
 
