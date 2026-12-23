@@ -1,0 +1,45 @@
+# TR-001 — Missing Endpoint Default Gateway
+
+## Issue Summary
+Endpoints successfully communicated within their local VLAN but failed to reach destinations in other VLANs.
+
+## Observed Symptoms
+- Successful communication between Administration PCs.
+- Successful ping to the local VLAN gateway (192.168.10.1).
+- Failed ping to the core management interface (192.168.99.1).
+- Failed ping to the Administration switch management interface (192.168.99.11).
+
+## Diagnostic Process
+1. Verified VLAN creation and access port assignments.
+2. Verified 802.1Q trunk operation.
+3. Confirmed spanning tree forwarding status.
+4. Verified core switch routing table and SVI operational status.
+5. Reviewed endpoint IPv4 configuration.
+
+## Root Cause
+Default gateways were omitted during the initial static IPv4 configuration of PCs and servers.
+
+## Corrective Action
+Configure each endpoint with the corresponding VLAN gateway.
+
+| VLAN | Default Gateway |
+|---|---|
+| 10 | 192.168.10.1 |
+| 20 | 192.168.20.1 |
+| 30 | 192.168.30.1 |
+| 40 | 192.168.40.1 |
+
+## Validation
+- Intra-VLAN connectivity: Passed.
+- Local gateway connectivity: Passed.
+- Inter-VLAN connectivity: Pending retest.
+- Server connectivity: Pending retest.
+
+## Lessons Learned
+Successful local subnet communication does not guarantee connectivity to remote subnets. Endpoint addressing, subnet masks, and default gateways should be verified before investigating more complex routing or switching issues.
+
+## Preventive Action
+Include default gateway verification in the endpoint deployment and network validation checklists.
+
+## Status
+Root cause identified — resolution validation pending.
