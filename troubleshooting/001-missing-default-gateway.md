@@ -37,7 +37,10 @@ After the gateway settings were corrected, the user confirmed that connectivity 
 
 ## Supporting Evidence
 
-The [TR-001 screenshot folder](../screenshots/TR-001/) is reserved for supporting images. No screenshots were available when this case was updated.
+The following results were transcribed from the user's screenshots.
+
+- [Before gateway configuration](../screenshots/TR-001/ping-results.md#before-gateway-configuration) — All four pings to each management interface timed out.
+- [After gateway configuration](../screenshots/TR-001/ping-results.md#after-gateway-configuration) — Both the core switch (`192.168.99.1`) and the Administration switch (`192.168.99.11`) replied to all four pings, with 0% packet loss.
 
 ## Lessons Learned
 Successful local subnet communication does not guarantee connectivity to remote subnets. Endpoint addressing, subnet masks, and default gateways should be verified before investigating more complex routing or switching issues.
