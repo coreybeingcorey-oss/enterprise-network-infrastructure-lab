@@ -1,5 +1,9 @@
 # Physical topology · v0.1
 
+![Original labeled topology with Administration, Operations, IT and server networks](enterprise-network-topology-v0.1.png)
+
+## Mermaid diagram
+
 Reconstructed from the Packet Tracer screenshot. Lines show cabling, not verified connectivity. Only the Administration uplink has a confirmed remote device name and port.
 
 ```mermaid
