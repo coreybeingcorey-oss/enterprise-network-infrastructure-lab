@@ -1,74 +1,64 @@
+# Enterprise Network Infrastructure Lab
 
-# Network Infrastructure Lab
+**v0.1 in preparation · VLAN segmentation, inter-VLAN routing and troubleshooting**
 
-## Project Overview
+This Cisco Packet Tracer lab connects an Administration access switch to a multilayer core. The core routes five local networks. The evidence covers the Administration uplink and selected management destinations. Other access switches and WAN routing are pending.
 
-This project demonstrates practical network infrastructure design,
-implementation, configuration, troubleshooting, and validation
-within a simulated enterprise environment.
+[Draft release notes and readiness review](documentation/v0.1.md) · [Topology diagram](diagrams/topology.md) · [Saved simulation](packet-tracer/enterprise-network-lab-v1.pkt)
 
-## Project Objectives
+## Lab environment and topology
 
-- Design a scalable enterprise network topology.
-- Implement network segmentation using VLANs.
-- Configure switching and routing.
-- Implement DHCP and IP addressing.
-- Configure access control lists.
-- Validate network connectivity and security controls.
-- Document troubleshooting procedures and resolutions.
+Use Cisco Packet Tracer **9.0.1.0858**. Open a working copy of the simulation and allow spanning tree to converge before comparing results with the captures. The filename uses v1, while the repository release is v0.1.
 
-## Technologies and Tools
+| Device | Model and connections | Implementation status |
+|---|---|---|
+| SW-CORE | Catalyst 3560-24PS, IOS 12.2(37)SE1, three access uplinks | Configured. Two native VLAN findings remain open. |
+| SW-ADMIN | Catalyst 2960-24TT, IOS 15.0(2)SE4, PC0–PC2 | Configured and validated for Administration and management |
+| SW-OPS | 2960-24TT, PC3–PC5 | Configuration pending |
+| SW-IT | 2960-24TT, PC6–PC7, SRV-DHCP-DNS and SRV-WEB | Configuration pending |
+| R1-EDGE and R2-ISP | 2911 routers, core to edge to ISP | Configuration pending |
 
-| Technology | Purpose |
+## VLAN and IP addressing plan
+
+| VLAN | Purpose | IPv4 network | Core SVI / gateway | Access status |
+|---|---|---|---|---|
+| 10 | Administration | 192.168.10.0/24 | 192.168.10.1 | SW-ADMIN Fa0/1–3 connected in VLAN 10 |
+| 20 | Operations | 192.168.20.0/24 | 192.168.20.1 | SW-OPS pending |
+| 30 | IT | 192.168.30.0/24 | 192.168.30.1 | SW-IT pending |
+| 40 | Servers | 192.168.40.0/24 | 192.168.40.1 | Server access ports pending |
+| 99 | Management | 192.168.99.0/24 | 192.168.99.1 | SW-ADMIN Vlan99 up/up at 192.168.99.11/24, gateway 192.168.99.1 |
+| 999 | Native | None documented | No SVI configured | Matched on Administration uplink only |
+
+## Implementation and validation
+
+| Check | Observed result |
 |---|---|
-| Cisco Packet Tracer | Network simulation |
-| Cisco IOS | Device configuration |
-| VLANs and 802.1Q | Network segmentation |
-| IPv4 and Subnetting | IP addressing |
-| DHCP | Dynamic IP assignment |
-| OSPF | Dynamic routing |
-| ACLs | Network access control |
-| Wireshark | Supplemental packet analysis |
-| GitHub | Version control and documentation |
+| [Core routing](configurations/SW-CORE-validation.txt) | `ip routing` enabled. Five directly connected /24 routes via VLANs 10, 20, 30, 40 and 99. No default route. |
+| [Administration uplink](configurations/SW-ADMIN-validation.txt) | CDP confirms SW-ADMIN Fa0/24 to SW-CORE Fa0/1. Both ends trunk using 802.1Q with native VLAN 999. |
+| VLAN forwarding | Both ends allow 10, 20, 30, 40, 99 and 999. Only 10, 99 and 999 are active and forwarding on SW-ADMIN. |
+| Management ping | SW-ADMIN to 192.168.99.1 returned 4/5 replies, then 5/5. The cause of the initial loss is unconfirmed. |
+| Endpoint retest | Both management destinations went from 0/4 to 4/4 replies each. No separate server test was recorded. |
 
-## Project Milestones
-
-- [ ] Network requirements and planning
-- [ ] Logical network topology
-- [ ] IP addressing and subnetting plan
-- [ ] VLAN configuration
-- [ ] Switching and routing configuration
-- [ ] Network security configuration
-- [ ] Connectivity testing
-- [ ] Troubleshooting scenarios
-- [ ] Technical documentation
-- [ ] Final project review
-
-## Planned Repository Structure
-
-| Directory | Purpose |
-|---|---|
-| diagrams/ | Network topology diagrams |
-| configurations/ | Sanitized device configurations |
-| packet-tracer/ | Network simulation files |
-| documentation/ | Technical documentation |
-| screenshots/ | Testing and validation evidence |
-| troubleshooting/ | Troubleshooting scenarios |
+The switch files contain sanitized console transcripts, including running and startup configurations. They are evidence, not configuration scripts. A connected route alone does not prove endpoint reachability.
 
 ## Troubleshooting
 
-- [TR-001 — Missing Endpoint Default Gateway](troubleshooting/001-missing-default-gateway.md) (Resolved — Verified)
+- [TR-001 — Missing Endpoint Default Gateway](troubleshooting/001-missing-default-gateway.md) (Resolved — Verified). [Original screenshots and transcript](screenshots/TR-001/).
+- **Open — Native VLAN mismatch.** CDP reports native VLAN 999 on SW-CORE Fa0/2 and Fa0/3 versus VLAN 1 on each peer Fa0/24.
+- **Open — Spanning-tree inconsistency.** Both ports show `BKN*` and `*PVID_Inc` for VLAN 999. VLANs 10, 20, 30, 40 and 99 show forwarding on the core side. Remediation and retesting are deferred to a future lesson.
 
-## Project Status
+## Planned work
 
-**In Development**
-
-## Security and Privacy
-
-All activities are conducted within authorized laboratory
-environments using simulated infrastructure and fictional data.
-No production credentials or confidential information are included.
+Configure SW-OPS and SW-IT, resolve the two uplink findings, and validate endpoint and server paths. Router configuration, DHCP, DNS, web services, OSPF, ACLs and Wireshark analysis remain outside the verified scope.
 
 ## Lessons Learned
 
-To be documented throughout project development.
+- **Core switching and routing.** Check the native VLAN and spanning-tree state on both sides. A trunk can be up while a single VLAN is blocked.
+- **Administration access.** Compare the allowed VLAN list with the active and forwarding lists before assessing reachability.
+- **Endpoint troubleshooting.** Verify the gateway alongside the IP address and mask. Local traffic can succeed with no route off the subnet.
+
+Every implementation phase must include a **Lessons Learned** section covering observations, evidence, limitations and the next verification step. Use the [phase template](documentation/phase-template.md).
+
+## Security and privacy
+
+This is a simulated lab. Keep the repository private pending review of the saved simulation and approval for publication. Use only lab data and sanitized evidence.
