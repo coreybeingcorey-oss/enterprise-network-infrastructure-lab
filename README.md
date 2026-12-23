@@ -37,7 +37,9 @@ Use Cisco Packet Tracer **9.0.1.0858**. Open a working copy of the simulation an
 | [Administration uplink](configurations/SW-ADMIN-validation.txt) | CDP confirms SW-ADMIN Fa0/24 to SW-CORE Fa0/1. Both ends trunk using 802.1Q with native VLAN 999. |
 | VLAN forwarding | Both ends allow 10, 20, 30, 40, 99 and 999. Only 10, 99 and 999 are active and forwarding on SW-ADMIN. |
 | Management ping | SW-ADMIN to 192.168.99.1 returned 4/5 replies, then 5/5. The cause of the initial loss is unconfirmed. |
-| Endpoint retest | Both management destinations went from 0/4 to 4/4 replies each. No separate server test was recorded. |
+| [Core interfaces](configurations/SW-CORE-interface-validation.txt) | Fa0/1–3 connected as trunks. VLANs 10, 20, 30, 40 and 99 all show up/up. |
+| [PC0 connectivity](documentation/PC0-connectivity-validation.txt) | PC0 (192.168.10.10/24) received 4/4 replies each from its gateway 192.168.10.1, the core at 192.168.99.1 and SW-ADMIN at 192.168.99.11. |
+| TR-001 endpoint retest | Both management destinations went from 0/4 to 4/4 replies each. No separate server test was recorded. |
 
 The switch files contain sanitized console transcripts, including running and startup configurations. They are evidence, not configuration scripts. A connected route alone does not prove endpoint reachability.
 
