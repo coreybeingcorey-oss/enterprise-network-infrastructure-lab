@@ -12,7 +12,7 @@ Use Cisco Packet Tracer **9.0.1.0858**. Open a working copy of the simulation an
 
 | Device | Model and connections | Implementation status |
 |---|---|---|
-| SW-CORE | Catalyst 3560-24PS, IOS 12.2(37)SE1, three access uplinks | Configured. Two native VLAN findings remain open. |
+| SW-CORE | Catalyst 3560-24PS, IOS 12.2(37)SE1, three access uplinks | Configured. Two uplinks have accepted v0.1 limitations. |
 | SW-ADMIN | Catalyst 2960-24TT, IOS 15.0(2)SE4, PC0–PC2 | Configured and validated for Administration and management |
 | SW-OPS | 2960-24TT, PC3–PC5 | Configuration pending |
 | SW-IT | 2960-24TT, PC6–PC7, SRV-DHCP-DNS and SRV-WEB | Configuration pending |
@@ -46,8 +46,8 @@ The switch files contain sanitized console transcripts, including running and st
 ## Troubleshooting
 
 - [TR-001 — Missing Endpoint Default Gateway](troubleshooting/001-missing-default-gateway.md) (Resolved — Verified). [Original screenshots and transcript](screenshots/TR-001/).
-- **Open — Native VLAN mismatch.** CDP reports native VLAN 999 on SW-CORE Fa0/2 and Fa0/3 versus VLAN 1 on each peer Fa0/24.
-- **Open — Spanning-tree inconsistency.** Both ports show `BKN*` and `*PVID_Inc` for VLAN 999. VLANs 10, 20, 30, 40 and 99 show forwarding on the core side. Remediation and retesting are deferred to a future lesson.
+- **Accepted v0.1 scope limitation — Native VLAN mismatch.** CDP reports native VLAN 999 on SW-CORE Fa0/2 and Fa0/3 versus VLAN 1 on each peer Fa0/24.
+- **Accepted v0.1 scope limitation — Spanning-tree inconsistency.** Both ports show `BKN*` and `*PVID_Inc` for VLAN 999. VLANs 10, 20, 30, 40 and 99 show forwarding on the core side. Remediation and retesting are deferred to a future lesson.
 
 ## Planned work
 
@@ -63,4 +63,4 @@ Every implementation phase must include a **Lessons Learned** section covering o
 
 ## Security and privacy
 
-This is a simulated lab. Keep the repository private pending review of the saved simulation and approval for publication. Use only lab data and sanitized evidence.
+This is a simulated lab. Publication is approved subject to the privacy checks in the [readiness assessment](documentation/v0.1.md). Use only lab data and sanitized evidence.
