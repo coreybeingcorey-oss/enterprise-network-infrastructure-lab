@@ -20,7 +20,7 @@ Endpoints successfully communicated within their local VLAN but failed to reach 
 Default gateways were omitted during the initial static IPv4 configuration of PCs and servers.
 
 ## Corrective Action
-Configure each endpoint with the corresponding VLAN gateway.
+Configured each affected endpoint with the default gateway for its VLAN.
 
 | VLAN | Default Gateway |
 |---|---|
@@ -32,8 +32,12 @@ Configure each endpoint with the corresponding VLAN gateway.
 ## Validation
 - Intra-VLAN connectivity: Passed.
 - Local gateway connectivity: Passed.
-- Inter-VLAN connectivity: Pending retest.
-- Server connectivity: Pending retest.
+
+After the gateway settings were corrected, the user confirmed that connectivity retests succeeded. No separate server-specific result was reported.
+
+## Supporting Evidence
+
+The [TR-001 screenshot folder](../screenshots/TR-001/) is reserved for supporting images. No screenshots were available when this case was updated.
 
 ## Lessons Learned
 Successful local subnet communication does not guarantee connectivity to remote subnets. Endpoint addressing, subnet masks, and default gateways should be verified before investigating more complex routing or switching issues.
@@ -42,4 +46,4 @@ Successful local subnet communication does not guarantee connectivity to remote 
 Include default gateway verification in the endpoint deployment and network validation checklists.
 
 ## Status
-Root cause identified — resolution validation pending.
+Resolved — Verified.

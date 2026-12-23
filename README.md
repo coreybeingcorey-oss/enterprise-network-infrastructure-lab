@@ -55,6 +55,10 @@ within a simulated enterprise environment.
 | screenshots/ | Testing and validation evidence |
 | troubleshooting/ | Troubleshooting scenarios |
 
+## Troubleshooting
+
+- [TR-001 — Missing Endpoint Default Gateway](troubleshooting/001-missing-default-gateway.md) (Resolved — Verified)
+
 ## Project Status
 
 **In Development**
