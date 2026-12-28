@@ -1,0 +1,121 @@
+PC3-connectivity-validation
+
+C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..:
+   Physical Address................: [MAC-04]
+   Link-local IPv6 Address.........: [omitted]
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.20.10
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     192.168.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................:
+   DHCPv6 Client DUID..............: [omitted]
+   DNS Servers.....................: ::
+                                     0.0.0.0
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..:
+   Physical Address................: [MAC-05]
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................:
+   DHCPv6 Client DUID..............: [omitted]
+   DNS Servers.....................: ::
+                                     0.0.0.0
+C:\>ping 192.168.20.1
+
+Pinging 192.168.20.1 with 32 bytes of data:
+
+Reply from 192.168.20.1: bytes=32 time<1ms TTL=255
+Reply from 192.168.20.1: bytes=32 time<1ms TTL=255
+Reply from 192.168.20.1: bytes=32 time=8ms TTL=255
+Reply from 192.168.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 192.168.20.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 8ms, Average = 2ms
+
+
+C:\>ping 192.168.10.10
+
+Pinging 192.168.10.10 with 32 bytes of data:
+
+Reply from 192.168.10.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.10.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.10.10: bytes=32 time=8ms TTL=127
+Reply from 192.168.10.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 192.168.10.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 8ms, Average = 2ms
+
+
+C:\>ping 192.168.30.11
+
+Pinging 192.168.30.11 with 32 bytes of data:
+
+Reply from 192.168.30.11: bytes=32 time<1ms TTL=127
+Reply from 192.168.30.11: bytes=32 time<1ms TTL=127
+Reply from 192.168.30.11: bytes=32 time<1ms TTL=127
+Reply from 192.168.30.11: bytes=32 time<1ms TTL=127
+
+Ping statistics for 192.168.30.11:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping 192.168.40.10
+
+Pinging 192.168.40.10 with 32 bytes of data:
+
+Reply from 192.168.40.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.40.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.40.10: bytes=32 time=6ms TTL=127
+Reply from 192.168.40.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 192.168.40.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 6ms, Average = 1ms
+
+
+C:\>ping 192.168.40.11
+
+Pinging 192.168.40.11 with 32 bytes of data:
+
+Reply from 192.168.40.11: bytes=32 time=9ms TTL=127
+Reply from 192.168.40.11: bytes=32 time<1ms TTL=127
+Reply from 192.168.40.11: bytes=32 time<1ms TTL=127
+Reply from 192.168.40.11: bytes=32 time=6ms TTL=127
+
+Ping statistics for 192.168.40.11:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 9ms, Average = 3ms
+
+C:\>ping 192.168.99.12
+
+Pinging 192.168.99.12 with 32 bytes of data:
+
+Reply from 192.168.99.12: bytes=32 time<1ms TTL=254
+Reply from 192.168.99.12: bytes=32 time<1ms TTL=254
+Reply from 192.168.99.12: bytes=32 time<1ms TTL=254
+Reply from 192.168.99.12: bytes=32 time<1ms TTL=254
+
+Ping statistics for 192.168.99.12:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms

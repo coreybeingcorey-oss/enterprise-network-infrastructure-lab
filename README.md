@@ -1,10 +1,10 @@
 # Enterprise Network Infrastructure Lab
 
-**v0.1 · VLAN segmentation, inter-VLAN routing and troubleshooting**
+**In Progress · v0.2 · December 28, 2026**
 
-This Cisco Packet Tracer lab connects an Administration access switch to a multilayer core. The core routes five local networks. The evidence covers the Administration uplink and selected management destinations. Other access switches and WAN routing are pending.
+In this hands-on Cisco Packet Tracer lab, I configured the Operations and IT access switches, traced a native VLAN mismatch with CDP and per-VLAN spanning tree, and verified routed connectivity. The final test set returned **55/55 replies** across 13 paths.
 
-[v0.1 release](https://github.com/coreybeingcorey-oss/enterprise-network-infrastructure-lab/releases/tag/v0.1) · [Release notes and readiness review](documentation/v0.1.md) · [Topology diagram](diagrams/topology.md)
+[Implementation and release notes](documentation/v0.2.md) · [Connectivity matrix](documentation/connectivity-v0.2.md) · [Topology](diagrams/topology.md) · [Roadmap](documentation/v0.2.md#roadmap) · [v0.1 baseline](documentation/v0.1.md)
 
 ## Lab environment and topology
 
@@ -14,10 +14,10 @@ Cisco Packet Tracer **9.0.1.0858**. This portfolio documents the implementation 
 
 | Device | Model and connections | Implementation status |
 |---|---|---|
-| SW-CORE | Catalyst 3560-24PS, IOS 12.2(37)SE1, three access uplinks | Configured. Two uplinks have accepted v0.1 limitations. |
+| SW-CORE | Catalyst 3560-24PS, IOS 12.2(37)SE1, three access uplinks | All three trunks forward VLAN 999 |
 | SW-ADMIN | Catalyst 2960-24TT, IOS 15.0(2)SE4, PC0–PC2 | Configured and validated for Administration and management |
-| SW-OPS | 2960-24TT, PC3–PC5 | Configuration pending |
-| SW-IT | 2960-24TT, PC6–PC7, SRV-DHCP-DNS and SRV-WEB | Configuration pending |
+| SW-OPS | 2960-24TT, PC3–PC5 | VLAN 20 access · management 192.168.99.12 |
+| SW-IT | 2960-24TT, PC6–PC7, SRV-DHCP-DNS and SRV-WEB | VLAN 30 and 40 access · management 192.168.99.13 |
 | R1-EDGE and R2-ISP | 2911 routers, core to edge to ISP | Configuration pending |
 
 ## VLAN and IP addressing plan
@@ -25,13 +25,19 @@ Cisco Packet Tracer **9.0.1.0858**. This portfolio documents the implementation 
 | VLAN | Purpose | IPv4 network | Core SVI / gateway | Access status |
 |---|---|---|---|---|
 | 10 | Administration | 192.168.10.0/24 | 192.168.10.1 | SW-ADMIN Fa0/1–3 connected in VLAN 10 |
-| 20 | Operations | 192.168.20.0/24 | 192.168.20.1 | SW-OPS pending |
-| 30 | IT | 192.168.30.0/24 | 192.168.30.1 | SW-IT pending |
-| 40 | Servers | 192.168.40.0/24 | 192.168.40.1 | Server access ports pending |
-| 99 | Management | 192.168.99.0/24 | 192.168.99.1 | SW-ADMIN Vlan99 up/up at 192.168.99.11/24, gateway 192.168.99.1 |
-| 999 | Native | None documented | No SVI configured | Matched on Administration uplink only |
+| 20 | Operations | 192.168.20.0/24 | 192.168.20.1 | SW-OPS Fa0/1–3 |
+| 30 | IT | 192.168.30.0/24 | 192.168.30.1 | SW-IT Fa0/1–2 |
+| 40 | Servers | 192.168.40.0/24 | 192.168.40.1 | SW-IT Fa0/3–4 |
+| 99 | Management | 192.168.99.0/24 | 192.168.99.1 | SW-ADMIN .11, SW-OPS .12, SW-IT .13 |
+| 999 | Native | None documented | No SVI configured | Matched on all three uplinks |
 
 ## Implementation and validation
+
+The [IOS captures](documentation/v0.2.md#access-layer) show static access ports, PortFast, BPDU Guard, management SVIs and saved settings on SW-OPS and SW-IT. CDP maps SW-CORE Fa0/1, Fa0/2 and Fa0/3 to SW-ADMIN, SW-OPS and SW-IT respectively, each on Fa0/24.
+
+All three 802.1Q core trunks use native VLAN 999 and forward VLANs 10, 20, 30, 40, 99 and 999. SW-CORE is the VLAN 999 root. [PC3, PC6, server and core tests](documentation/connectivity-v0.2.md) verify representative reachability. Application services and security isolation remain unverified.
+
+### v0.1 validation baseline
 
 | Check | Observed result |
 |---|---|
@@ -49,16 +55,11 @@ The switch files contain sanitized console transcripts, including running and st
 ## Troubleshooting
 
 - [TR-001 — Missing Endpoint Default Gateway](troubleshooting/001-missing-default-gateway.md) (Resolved — Verified). [Original screenshots and transcript](screenshots/TR-001/).
-- **Accepted v0.1 scope limitation — Native VLAN mismatch.** CDP reports native VLAN 999 on SW-CORE Fa0/2 and Fa0/3 versus VLAN 1 on each peer Fa0/24.
-- **Accepted v0.1 scope limitation — Spanning-tree inconsistency.** Both ports show `BKN*` and `*PVID_Inc` for VLAN 999. VLANs 10, 20, 30, 40 and 99 show forwarding on the core side. Remediation and retesting are deferred to a future lesson.
-
-## Accepted v0.1 scope limitations and planned work
-
-The two findings above remain unresolved. Pending access switches, routers, server configuration and additional connectivity tests are outside this release.
-
-Configure SW-OPS and SW-IT, resolve the two uplink findings, and validate endpoint and server paths. Router configuration, DHCP, DNS, web services, OSPF, ACLs and Wireshark analysis remain outside the verified scope.
+- [TR-002 — Native VLAN mismatch and PVID inconsistency](troubleshooting/002-native-vlan-pvid.md). VLAN 999 forwarding recovered. SW-OPS and SW-IT still report a VLAN 1 inconsistency on Fa0/24. VLAN 1 is excluded from the trunks.
 
 ## Lessons Learned
+
+- **Access layer.** Match MAC table entries to endpoint addresses and check the saved configuration. Verify each VLAN after a controlled reset. [Phase two lessons](documentation/v0.2.md#lessons-learned)
 
 - **Core switching and routing.** Check the native VLAN and spanning-tree state on both sides. A trunk can be up while a single VLAN is blocked.
 - **Administration access.** Compare the allowed VLAN list with the active and forwarding lists before assessing reachability.

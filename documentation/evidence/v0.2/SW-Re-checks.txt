@@ -1,0 +1,105 @@
+SW Re-checks
+
+SW-OPS#show spanning-tree vlan 1
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     [MAC-06]
+             Cost        19
+             Port        24(FastEthernet0/24)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     [MAC-08]
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/24           Root BKN*19        128.24   P2p *PVID_Inc
+
+
+SW-OPS#show spanning-tree vlan 999
+VLAN0999
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    33767
+             Address     [MAC-07]
+             Cost        19
+             Port        24(FastEthernet0/24)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     [MAC-08]
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/24           Root FWD 19        128.24   P2p
+
+
+SW-OPS#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Fa0/24      10,20,30,40,99,999
+
+Port        Vlans allowed and active in management domain
+Fa0/24      10,20,30,40,99,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/24      10,20,30,40,99,999
+
+
+SW-IT>enable
+SW-IT#show spanning-tree vlan 1
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     [MAC-06]
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     [MAC-06]
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/24           Desg BKN*19        128.24   P2p *PVID_Inc
+
+
+
+SW-IT#show spanning-tree vlan 999
+VLAN0999
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    33767
+             Address     [MAC-07]
+             Cost        19
+             Port        24(FastEthernet0/24)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     [MAC-06]
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/24           Root FWD 19        128.24   P2p
+
+
+SW-IT#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Fa0/24      10,20,30,40,99,999
+
+Port        Vlans allowed and active in management domain
+Fa0/24      10,20,30,40,99,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/24      10,20,30,40,99,999
